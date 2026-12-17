@@ -1,0 +1,582 @@
+{
+  "generated_at": "2026-12-17T11:36:03.337660+00:00",
+  "default_class": "bicycle",
+  "params": {
+    "min_support": 0.02,
+    "min_confidence": 0.5,
+    "min_lift": 1.5,
+    "max_per_class": 200
+  },
+  "total_rules": 51,
+  "rules": [
+    {
+      "id": 1,
+      "antecedents": [
+        "NoiTroi_XeDap"
+      ],
+      "predicted_class": "bicycle",
+      "support": 0.0475,
+      "confidence": 0.974359,
+      "lift": 4.8718
+    },
+    {
+      "id": 2,
+      "antecedents": [
+        "CauTruc_2Banh",
+        "NoiTroi_XeDap"
+      ],
+      "predicted_class": "bicycle",
+      "support": 0.0475,
+      "confidence": 0.974359,
+      "lift": 4.8718
+    },
+    {
+      "id": 3,
+      "antecedents": [
+        "XeDap_Cao"
+      ],
+      "predicted_class": "bicycle",
+      "support": 0.04125,
+      "confidence": 0.970588,
+      "lift": 4.8529
+    },
+    {
+      "id": 4,
+      "antecedents": [
+        "CauTruc_2Banh",
+        "XeDap_Cao"
+      ],
+      "predicted_class": "bicycle",
+      "support": 0.04125,
+      "confidence": 0.970588,
+      "lift": 4.8529
+    },
+    {
+      "id": 5,
+      "antecedents": [
+        "NoiTroi_XeDap",
+        "XeDap_Cao"
+      ],
+      "predicted_class": "bicycle",
+      "support": 0.04125,
+      "confidence": 0.970588,
+      "lift": 4.8529
+    },
+    {
+      "id": 6,
+      "antecedents": [
+        "CauTruc_2Banh",
+        "NoiTroi_XeDap",
+        "XeDap_Cao"
+      ],
+      "predicted_class": "bicycle",
+      "support": 0.04125,
+      "confidence": 0.970588,
+      "lift": 4.8529
+    },
+    {
+      "id": 7,
+      "antecedents": [
+        "NoiTroi_XeDap",
+        "XeMay_TrungBinh"
+      ],
+      "predicted_class": "bicycle",
+      "support": 0.03,
+      "confidence": 0.96,
+      "lift": 4.8
+    },
+    {
+      "id": 8,
+      "antecedents": [
+        "CauTruc_2Banh",
+        "NoiTroi_XeDap",
+        "XeMay_TrungBinh"
+      ],
+      "predicted_class": "bicycle",
+      "support": 0.03,
+      "confidence": 0.96,
+      "lift": 4.8
+    },
+    {
+      "id": 9,
+      "antecedents": [
+        "CauTruc_XeLon",
+        "NoiTroi_XeBuyt"
+      ],
+      "predicted_class": "bus",
+      "support": 0.14375,
+      "confidence": 0.958333,
+      "lift": 4.7917
+    },
+    {
+      "id": 10,
+      "antecedents": [
+        "CauTruc_XeLon",
+        "XeBuyt_Cao"
+      ],
+      "predicted_class": "bus",
+      "support": 0.1425,
+      "confidence": 0.957983,
+      "lift": 4.7899
+    },
+    {
+      "id": 11,
+      "antecedents": [
+        "CauTruc_XeLon",
+        "NoiTroi_XeBuyt",
+        "XeBuyt_Cao"
+      ],
+      "predicted_class": "bus",
+      "support": 0.1425,
+      "confidence": 0.957983,
+      "lift": 4.7899
+    },
+    {
+      "id": 12,
+      "antecedents": [
+        "XeDap_Cao",
+        "XeMay_TrungBinh"
+      ],
+      "predicted_class": "bicycle",
+      "support": 0.025,
+      "confidence": 0.952381,
+      "lift": 4.7619
+    },
+    {
+      "id": 13,
+      "antecedents": [
+        "CauTruc_2Banh",
+        "XeDap_Cao",
+        "XeMay_TrungBinh"
+      ],
+      "predicted_class": "bicycle",
+      "support": 0.025,
+      "confidence": 0.952381,
+      "lift": 4.7619
+    },
+    {
+      "id": 14,
+      "antecedents": [
+        "NoiTroi_XeDap",
+        "XeDap_Cao",
+        "XeMay_TrungBinh"
+      ],
+      "predicted_class": "bicycle",
+      "support": 0.025,
+      "confidence": 0.952381,
+      "lift": 4.7619
+    },
+    {
+      "id": 15,
+      "antecedents": [
+        "CauTruc_2Banh",
+        "NoiTroi_XeDap",
+        "XeDap_Cao",
+        "XeMay_TrungBinh"
+      ],
+      "predicted_class": "bicycle",
+      "support": 0.025,
+      "confidence": 0.952381,
+      "lift": 4.7619
+    },
+    {
+      "id": 16,
+      "antecedents": [
+        "NoiTroi_XeBuyt"
+      ],
+      "predicted_class": "bus",
+      "support": 0.15,
+      "confidence": 0.944882,
+      "lift": 4.7244
+    },
+    {
+      "id": 17,
+      "antecedents": [
+        "XeBuyt_Cao"
+      ],
+      "predicted_class": "bus",
+      "support": 0.14875,
+      "confidence": 0.944444,
+      "lift": 4.7222
+    },
+    {
+      "id": 18,
+      "antecedents": [
+        "NoiTroi_XeBuyt",
+        "XeBuyt_Cao"
+      ],
+      "predicted_class": "bus",
+      "support": 0.14875,
+      "confidence": 0.944444,
+      "lift": 4.7222
+    },
+    {
+      "id": 19,
+      "antecedents": [
+        "CauTruc_4BanhNho",
+        "NoiTroi_Oto"
+      ],
+      "predicted_class": "car",
+      "support": 0.0875,
+      "confidence": 0.933333,
+      "lift": 4.6667
+    },
+    {
+      "id": 20,
+      "antecedents": [
+        "CauTruc_4BanhNho",
+        "Oto_Cao"
+      ],
+      "predicted_class": "car",
+      "support": 0.0875,
+      "confidence": 0.933333,
+      "lift": 4.6667
+    },
+    {
+      "id": 21,
+      "antecedents": [
+        "CauTruc_4BanhNho",
+        "NoiTroi_Oto",
+        "Oto_Cao"
+      ],
+      "predicted_class": "car",
+      "support": 0.0875,
+      "confidence": 0.933333,
+      "lift": 4.6667
+    },
+    {
+      "id": 22,
+      "antecedents": [
+        "CauTruc_2Banh",
+        "Oto_Cao"
+      ],
+      "predicted_class": "car",
+      "support": 0.0475,
+      "confidence": 0.926829,
+      "lift": 4.6341
+    },
+    {
+      "id": 23,
+      "antecedents": [
+        "CauTruc_2Banh",
+        "NoiTroi_Oto",
+        "Oto_Cao"
+      ],
+      "predicted_class": "car",
+      "support": 0.0475,
+      "confidence": 0.926829,
+      "lift": 4.6341
+    },
+    {
+      "id": 24,
+      "antecedents": [
+        "Oto_Cao"
+      ],
+      "predicted_class": "car",
+      "support": 0.165,
+      "confidence": 0.923077,
+      "lift": 4.6154
+    },
+    {
+      "id": 25,
+      "antecedents": [
+        "NoiTroi_Oto",
+        "Oto_Cao"
+      ],
+      "predicted_class": "car",
+      "support": 0.165,
+      "confidence": 0.923077,
+      "lift": 4.6154
+    },
+    {
+      "id": 26,
+      "antecedents": [
+        "XeDap_TrungBinh",
+        "XeMay_Cao"
+      ],
+      "predicted_class": "bicycle",
+      "support": 0.05125,
+      "confidence": 0.911111,
+      "lift": 4.5556
+    },
+    {
+      "id": 27,
+      "antecedents": [
+        "CauTruc_2Banh",
+        "XeDap_TrungBinh",
+        "XeMay_Cao"
+      ],
+      "predicted_class": "bicycle",
+      "support": 0.05125,
+      "confidence": 0.911111,
+      "lift": 4.5556
+    },
+    {
+      "id": 28,
+      "antecedents": [
+        "NoiTroi_XeMay",
+        "XeDap_TrungBinh",
+        "XeMay_Cao"
+      ],
+      "predicted_class": "bicycle",
+      "support": 0.05125,
+      "confidence": 0.911111,
+      "lift": 4.5556
+    },
+    {
+      "id": 29,
+      "antecedents": [
+        "CauTruc_2Banh",
+        "NoiTroi_XeMay",
+        "XeDap_TrungBinh",
+        "XeMay_Cao"
+      ],
+      "predicted_class": "bicycle",
+      "support": 0.05125,
+      "confidence": 0.911111,
+      "lift": 4.5556
+    },
+    {
+      "id": 30,
+      "antecedents": [
+        "CauTruc_2Banh",
+        "NoiTroi_Oto"
+      ],
+      "predicted_class": "car",
+      "support": 0.055,
+      "confidence": 0.897959,
+      "lift": 4.4898
+    },
+    {
+      "id": 31,
+      "antecedents": [
+        "NoiTroi_Oto"
+      ],
+      "predicted_class": "car",
+      "support": 0.175,
+      "confidence": 0.897436,
+      "lift": 4.4872
+    },
+    {
+      "id": 32,
+      "antecedents": [
+        "CauTruc_XeLon",
+        "Oto_Cao"
+      ],
+      "predicted_class": "car",
+      "support": 0.03,
+      "confidence": 0.888889,
+      "lift": 4.4444
+    },
+    {
+      "id": 33,
+      "antecedents": [
+        "CauTruc_XeLon",
+        "NoiTroi_Oto",
+        "Oto_Cao"
+      ],
+      "predicted_class": "car",
+      "support": 0.03,
+      "confidence": 0.888889,
+      "lift": 4.4444
+    },
+    {
+      "id": 34,
+      "antecedents": [
+        "NoiTroi_XeMay",
+        "XeDap_TrungBinh"
+      ],
+      "predicted_class": "bicycle",
+      "support": 0.0525,
+      "confidence": 0.875,
+      "lift": 4.375
+    },
+    {
+      "id": 35,
+      "antecedents": [
+        "CauTruc_2Banh",
+        "NoiTroi_XeMay",
+        "XeDap_TrungBinh"
+      ],
+      "predicted_class": "bicycle",
+      "support": 0.0525,
+      "confidence": 0.875,
+      "lift": 4.375
+    },
+    {
+      "id": 36,
+      "antecedents": [
+        "CauTruc_XeLon",
+        "NoiTroi_Oto"
+      ],
+      "predicted_class": "car",
+      "support": 0.0325,
+      "confidence": 0.8125,
+      "lift": 4.0625
+    },
+    {
+      "id": 37,
+      "antecedents": [
+        "CauTruc_XeLon",
+        "XeTai_Cao"
+      ],
+      "predicted_class": "single_unit_truck",
+      "support": 0.14,
+      "confidence": 0.741722,
+      "lift": 3.7086
+    },
+    {
+      "id": 38,
+      "antecedents": [
+        "CauTruc_XeLon",
+        "NoiTroi_XeTai",
+        "XeTai_Cao"
+      ],
+      "predicted_class": "single_unit_truck",
+      "support": 0.14,
+      "confidence": 0.741722,
+      "lift": 3.7086
+    },
+    {
+      "id": 39,
+      "antecedents": [
+        "Oto_Cao",
+        "XeTai_TrungBinh"
+      ],
+      "predicted_class": "car",
+      "support": 0.02125,
+      "confidence": 0.73913,
+      "lift": 3.6957
+    },
+    {
+      "id": 40,
+      "antecedents": [
+        "NoiTroi_Oto",
+        "Oto_Cao",
+        "XeTai_TrungBinh"
+      ],
+      "predicted_class": "car",
+      "support": 0.02125,
+      "confidence": 0.73913,
+      "lift": 3.6957
+    },
+    {
+      "id": 41,
+      "antecedents": [
+        "CauTruc_XeLon",
+        "NoiTroi_XeTai"
+      ],
+      "predicted_class": "single_unit_truck",
+      "support": 0.14125,
+      "confidence": 0.729032,
+      "lift": 3.6452
+    },
+    {
+      "id": 42,
+      "antecedents": [
+        "NoiTroi_Oto",
+        "XeTai_TrungBinh"
+      ],
+      "predicted_class": "car",
+      "support": 0.02875,
+      "confidence": 0.69697,
+      "lift": 3.4848
+    },
+    {
+      "id": 43,
+      "antecedents": [
+        "XeTai_Cao"
+      ],
+      "predicted_class": "single_unit_truck",
+      "support": 0.1725,
+      "confidence": 0.663462,
+      "lift": 3.3173
+    },
+    {
+      "id": 44,
+      "antecedents": [
+        "NoiTroi_XeTai",
+        "XeTai_Cao"
+      ],
+      "predicted_class": "single_unit_truck",
+      "support": 0.1725,
+      "confidence": 0.663462,
+      "lift": 3.3173
+    },
+    {
+      "id": 45,
+      "antecedents": [
+        "NoiTroi_XeTai"
+      ],
+      "predicted_class": "single_unit_truck",
+      "support": 0.175,
+      "confidence": 0.61674,
+      "lift": 3.0837
+    },
+    {
+      "id": 46,
+      "antecedents": [
+        "XeMay_Cao"
+      ],
+      "predicted_class": "motorcycle",
+      "support": 0.16,
+      "confidence": 0.537815,
+      "lift": 2.6891
+    },
+    {
+      "id": 47,
+      "antecedents": [
+        "NoiTroi_XeMay",
+        "XeMay_Cao"
+      ],
+      "predicted_class": "motorcycle",
+      "support": 0.16,
+      "confidence": 0.537815,
+      "lift": 2.6891
+    },
+    {
+      "id": 48,
+      "antecedents": [
+        "CauTruc_2Banh",
+        "XeMay_Cao"
+      ],
+      "predicted_class": "motorcycle",
+      "support": 0.15875,
+      "confidence": 0.535865,
+      "lift": 2.6793
+    },
+    {
+      "id": 49,
+      "antecedents": [
+        "CauTruc_2Banh",
+        "NoiTroi_XeMay",
+        "XeMay_Cao"
+      ],
+      "predicted_class": "motorcycle",
+      "support": 0.15875,
+      "confidence": 0.535865,
+      "lift": 2.6793
+    },
+    {
+      "id": 50,
+      "antecedents": [
+        "NoiTroi_XeMay"
+      ],
+      "predicted_class": "motorcycle",
+      "support": 0.1675,
+      "confidence": 0.533865,
+      "lift": 2.6693
+    },
+    {
+      "id": 51,
+      "antecedents": [
+        "CauTruc_2Banh",
+        "NoiTroi_XeMay"
+      ],
+      "predicted_class": "motorcycle",
+      "support": 0.16625,
+      "confidence": 0.532,
+      "lift": 2.66
+    }
+  ]
+}

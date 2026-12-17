@@ -1,0 +1,28 @@
+{
+  "n_per_class": 200,
+  "total_images": 1000,
+  "train_images": 800,
+  "test_images": 200,
+  "per_class_cleaning": {
+    "car": {
+      "raw_count": 6268,
+      "valid_after_clean": 4970
+    },
+    "motorcycle": {
+      "raw_count": 1982,
+      "valid_after_clean": 1117
+    },
+    "bicycle": {
+      "raw_count": 2284,
+      "valid_after_clean": 1278
+    },
+    "bus": {
+      "raw_count": 5102,
+      "valid_after_clean": 4282
+    },
+    "single_unit_truck": {
+      "raw_count": 5120,
+      "valid_after_clean": 3958
+    }
+  }
+}

@@ -1,0 +1,319 @@
+{
+  "generated_at": "2026-12-17T11:36:03.339659+00:00",
+  "training_duration_sec": 334.64,
+  "clip_model_id": "openai/clip-vit-base-patch32",
+  "dataset_summary": {
+    "n_per_class": 200,
+    "total_images": 1000,
+    "train_images": 800,
+    "test_images": 200,
+    "per_class_cleaning": {
+      "car": {
+        "raw_count": 6268,
+        "valid_after_clean": 4970
+      },
+      "motorcycle": {
+        "raw_count": 1982,
+        "valid_after_clean": 1117
+      },
+      "bicycle": {
+        "raw_count": 2284,
+        "valid_after_clean": 1278
+      },
+      "bus": {
+        "raw_count": 5102,
+        "valid_after_clean": 4282
+      },
+      "single_unit_truck": {
+        "raw_count": 5120,
+        "valid_after_clean": 3958
+      }
+    }
+  },
+  "apriori_params": {
+    "min_support": 0.02,
+    "min_confidence": 0.5,
+    "min_lift": 1.5
+  },
+  "apriori_summary": {
+    "total_rules": 51,
+    "rules_per_class": {
+      "bicycle": 18,
+      "bus": 6,
+      "car": 15,
+      "single_unit_truck": 6,
+      "motorcycle": 6
+    },
+    "coverage": 100.0,
+    "accuracy_best_rule": 73.0,
+    "macro_f1_best_rule": 73.11,
+    "accuracy_weighted": 73.0,
+    "macro_f1_weighted": 73.11
+  },
+  "evaluation": {
+    "labels": [
+      "bicycle",
+      "bus",
+      "car",
+      "motorcycle",
+      "single_unit_truck"
+    ],
+    "confusion_matrix": [
+      [
+        18,
+        0,
+        0,
+        15,
+        7
+      ],
+      [
+        0,
+        29,
+        2,
+        0,
+        9
+      ],
+      [
+        0,
+        0,
+        34,
+        1,
+        5
+      ],
+      [
+        0,
+        0,
+        1,
+        30,
+        9
+      ],
+      [
+        0,
+        1,
+        3,
+        1,
+        35
+      ]
+    ],
+    "per_class_report": [
+      {
+        "class_name": "bicycle",
+        "precision": 100.0,
+        "recall": 45.0,
+        "f1_score": 62.07,
+        "support": 40
+      },
+      {
+        "class_name": "bus",
+        "precision": 96.67,
+        "recall": 72.5,
+        "f1_score": 82.86,
+        "support": 40
+      },
+      {
+        "class_name": "car",
+        "precision": 85.0,
+        "recall": 85.0,
+        "f1_score": 85.0,
+        "support": 40
+      },
+      {
+        "class_name": "motorcycle",
+        "precision": 63.83,
+        "recall": 75.0,
+        "f1_score": 68.97,
+        "support": 40
+      },
+      {
+        "class_name": "single_unit_truck",
+        "precision": 53.85,
+        "recall": 87.5,
+        "f1_score": 66.67,
+        "support": 40
+      }
+    ]
+  },
+  "grid_search": [
+    {
+      "min_support": 0.01,
+      "min_confidence": 0.4,
+      "num_rules": 93,
+      "coverage": 100.0,
+      "accuracy": 73.5,
+      "macro_f1": 73.57
+    },
+    {
+      "min_support": 0.01,
+      "min_confidence": 0.5,
+      "num_rules": 77,
+      "coverage": 100.0,
+      "accuracy": 73.5,
+      "macro_f1": 73.57
+    },
+    {
+      "min_support": 0.02,
+      "min_confidence": 0.4,
+      "num_rules": 59,
+      "coverage": 100.0,
+      "accuracy": 73.0,
+      "macro_f1": 73.11
+    },
+    {
+      "min_support": 0.02,
+      "min_confidence": 0.5,
+      "num_rules": 51,
+      "coverage": 100.0,
+      "accuracy": 73.0,
+      "macro_f1": 73.11
+    },
+    {
+      "min_support": 0.05,
+      "min_confidence": 0.4,
+      "num_rules": 37,
+      "coverage": 96.0,
+      "accuracy": 73.0,
+      "macro_f1": 73.11
+    },
+    {
+      "min_support": 0.05,
+      "min_confidence": 0.5,
+      "num_rules": 31,
+      "coverage": 96.0,
+      "accuracy": 73.0,
+      "macro_f1": 73.11
+    },
+    {
+      "min_support": 0.01,
+      "min_confidence": 0.6,
+      "num_rules": 66,
+      "coverage": 76.5,
+      "accuracy": 66.0,
+      "macro_f1": 59.8
+    },
+    {
+      "min_support": 0.02,
+      "min_confidence": 0.6,
+      "num_rules": 45,
+      "coverage": 76.5,
+      "accuracy": 65.5,
+      "macro_f1": 59.48
+    },
+    {
+      "min_support": 0.05,
+      "min_confidence": 0.6,
+      "num_rules": 25,
+      "coverage": 72.5,
+      "accuracy": 65.5,
+      "macro_f1": 59.48
+    },
+    {
+      "min_support": 0.02,
+      "min_confidence": 0.7,
+      "num_rules": 41,
+      "coverage": 63.0,
+      "accuracy": 64.0,
+      "macro_f1": 58.72
+    },
+    {
+      "min_support": 0.05,
+      "min_confidence": 0.7,
+      "num_rules": 22,
+      "coverage": 59.0,
+      "accuracy": 64.0,
+      "macro_f1": 58.72
+    },
+    {
+      "min_support": 0.01,
+      "min_confidence": 0.7,
+      "num_rules": 57,
+      "coverage": 63.0,
+      "accuracy": 63.5,
+      "macro_f1": 58.14
+    },
+    {
+      "min_support": 0.01,
+      "min_confidence": 0.8,
+      "num_rules": 44,
+      "coverage": 44.0,
+      "accuracy": 51.5,
+      "macro_f1": 42.98
+    },
+    {
+      "min_support": 0.02,
+      "min_confidence": 0.8,
+      "num_rules": 36,
+      "coverage": 44.0,
+      "accuracy": 51.5,
+      "macro_f1": 42.98
+    },
+    {
+      "min_support": 0.01,
+      "min_confidence": 0.9,
+      "num_rules": 29,
+      "coverage": 43.0,
+      "accuracy": 51.5,
+      "macro_f1": 43.31
+    },
+    {
+      "min_support": 0.02,
+      "min_confidence": 0.9,
+      "num_rules": 29,
+      "coverage": 43.0,
+      "accuracy": 51.5,
+      "macro_f1": 43.31
+    },
+    {
+      "min_support": 0.05,
+      "min_confidence": 0.8,
+      "num_rules": 19,
+      "coverage": 40.0,
+      "accuracy": 51.5,
+      "macro_f1": 42.98
+    },
+    {
+      "min_support": 0.05,
+      "min_confidence": 0.9,
+      "num_rules": 15,
+      "coverage": 39.0,
+      "accuracy": 51.5,
+      "macro_f1": 43.31
+    }
+  ],
+  "baseline_comparison": [
+    {
+      "model": "CLIP + Apriori (Best Rule - CBA)",
+      "key": "apriori_best",
+      "accuracy": 73.0,
+      "macro_f1": 73.11,
+      "interpretability": "Rất cao (Luật IF-THEN + Sup/Conf/Lift)"
+    },
+    {
+      "model": "CLIP + Apriori (Weighted Voting)",
+      "key": "apriori_weighted",
+      "accuracy": 73.0,
+      "macro_f1": 73.11,
+      "interpretability": "Cao (Tổng hợp trọng số luật)"
+    },
+    {
+      "model": "CLIP + Decision Tree (depth=5)",
+      "key": "decision_tree",
+      "accuracy": 70.5,
+      "macro_f1": 70.67,
+      "interpretability": "Trung bình (Cây quyết định)"
+    },
+    {
+      "model": "CLIP + Random Forest",
+      "key": "random_forest",
+      "accuracy": 70.0,
+      "macro_f1": 70.04,
+      "interpretability": "Thấp (Hộp đen tập hợp)"
+    },
+    {
+      "model": "CLIP + Logistic Regression",
+      "key": "logistic_regression",
+      "accuracy": 73.5,
+      "macro_f1": 73.54,
+      "interpretability": "Trung bình (Trọng số tuyến tính)"
+    }
+  ]
+}
