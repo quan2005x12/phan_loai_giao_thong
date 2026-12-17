@@ -47,7 +47,6 @@ class RuleAndAnalyticsService:
         predicted_class: Optional[str] = None,
         search: Optional[str] = None,
         min_confidence: Optional[float] = None,
-        min_lift: Optional[float] = None,
         sort_by: str = "confidence",
     ) -> Dict[str, Any]:
         rules = self.get_raw_rules()
@@ -59,8 +58,6 @@ class RuleAndAnalyticsService:
                 if r["predicted_class"] != predicted_class:
                     continue
             if min_confidence is not None and r["confidence"] < min_confidence:
-                continue
-            if min_lift is not None and r["lift"] < min_lift:
                 continue
             if search_lower:
                 joined_ants = " ".join(r["antecedents"]).lower()
@@ -78,7 +75,7 @@ class RuleAndAnalyticsService:
                 }
             )
 
-        if sort_by in ("confidence", "lift", "support"):
+        if sort_by in ("confidence", "support"):
             filtered.sort(key=lambda x: x[sort_by], reverse=True)
 
         return {

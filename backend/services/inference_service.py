@@ -129,9 +129,7 @@ class TrafficInferenceService:
             scores: Dict[str, float] = {}
             for r in matched:
                 cls = r["predicted_class"]
-                scores[cls] = scores.get(cls, 0.0) + (
-                    float(r["confidence"]) * float(r["lift"])
-                )
+                scores[cls] = scores.get(cls, 0.0) + float(r["confidence"])
             pred_cls = max(scores, key=scores.get)
         else:
             pred_cls = matched[0]["predicted_class"]
@@ -146,7 +144,6 @@ class TrafficInferenceService:
                 ),
                 "support": round(float(r["support"]), 4),
                 "confidence": round(float(r["confidence"]), 4),
-                "lift": round(float(r["lift"]), 2),
             }
             for r in matched[:10]
         ]

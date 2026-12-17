@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { BarChart3, Grid, Award } from 'lucide-react';
 import {
   ResponsiveContainer,
@@ -13,6 +13,7 @@ import {
   Line,
 } from 'recharts';
 import { fetchAnalytics } from '../api/client';
+import { CLASS_LABELS_VI } from '../utils/labels';
 
 export default function AnalyticsTab() {
   const [data, setData] = useState(null);
@@ -29,7 +30,7 @@ export default function AnalyticsTab() {
   if (loading) {
     return (
       <div className="card" style={{ textAlign: 'center', padding: 48, color: 'var(--text-muted)' }}>
-        Đang tải số liệu đánh giá mô hình...
+        Đang tải số liệu đánh giá...
       </div>
     );
   }
@@ -40,13 +41,8 @@ export default function AnalyticsTab() {
 
   if (!data || !data.ready) {
     return (
-      <div className="card" style={{ textAlign: 'center', padding: 48 }}>
-        <div style={{ fontSize: '1rem', fontWeight: 600, marginBottom: 8 }}>
-          Chưa có dữ liệu đánh giá (metrics.json)
-        </div>
-        <div style={{ color: 'var(--text-secondary)', fontSize: '0.88rem' }}>
-          Vui lòng chạy lệnh <code>python -m ml.train --max-per-class 200</code> (hoặc 1000) để huấn luyện và tạo bảng đánh giá.
-        </div>
+      <div className="card" style={{ textAlign: 'center', padding: 48, color: 'var(--text-secondary)' }}>
+        Chưa có dữ liệu đánh giá mô hình.
       </div>
     );
   }
@@ -63,46 +59,38 @@ export default function AnalyticsTab() {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-      {/* KPI Cards */}
       <div className="kpi-grid">
         <div className="kpi-card">
-          <span className="kpi-label">Accuracy (Best Rule - CBA)</span>
+          <span className="kpi-label">Độ chính xác (Accuracy)</span>
           <span className="kpi-value" style={{ color: '#38bdf8' }}>
             {summary.accuracy_best_rule}%
           </span>
-          <span className="kpi-sub">Weighted Voting: {summary.accuracy_weighted}%</span>
         </div>
         <div className="kpi-card">
           <span className="kpi-label">Macro F1-Score</span>
           <span className="kpi-value" style={{ color: '#10b981' }}>
             {summary.macro_f1_best_rule}%
           </span>
-          <span className="kpi-sub">Cân bằng trên 5 lớp phương tiện</span>
         </div>
         <div className="kpi-card">
-          <span className="kpi-label">Tỷ lệ phủ luật (Coverage)</span>
+          <span className="kpi-label">Độ phủ luật (Coverage)</span>
           <span className="kpi-value" style={{ color: '#f59e0b' }}>
             {summary.coverage}%
           </span>
-          <span className="kpi-sub">Tổng số luật CARs: {summary.total_rules}</span>
         </div>
         <div className="kpi-card">
-          <span className="kpi-label">Tập dữ liệu MIO-TCD</span>
+          <span className="kpi-label">Dữ liệu đánh giá</span>
           <span className="kpi-value">{ds.total_images} ảnh</span>
-          <span className="kpi-sub">
-            {ds.n_per_class} ảnh/lớp • Train {ds.train_images} / Test {ds.test_images}
-          </span>
         </div>
       </div>
 
-      {/* Charts Row */}
       <div className="grid-charts">
         <div className="card">
           <div className="card-title">
             <BarChart3 size={18} color="#38bdf8" />
-            So sánh CLIP + Apriori với các mô hình đối chứng
+            So sánh hiệu năng mô hình
           </div>
-          <div style={{ width: '100%', height: 300 }}>
+          <div style={{ width: '100%', height: 290 }}>
             <ResponsiveContainer>
               <BarChart
                 data={data.baseline_comparison}
@@ -137,19 +125,16 @@ export default function AnalyticsTab() {
         <div className="card">
           <div className="card-title">
             <Award size={18} color="#f59e0b" />
-            Ảnh hưởng Min Confidence (Min Support = 0.02)
+            Ảnh hưởng của Min Confidence
           </div>
-          <div style={{ width: '100%', height: 300 }}>
+          <div style={{ width: '100%', height: 290 }}>
             <ResponsiveContainer>
               <LineChart
                 data={gridSup02}
                 margin={{ top: 10, right: 16, left: -10, bottom: 10 }}
               >
                 <CartesianGrid strokeDasharray="3 3" stroke="#1f2937" />
-                <XAxis
-                  dataKey="min_confidence"
-                  tick={{ fill: '#94a3b8', fontSize: 12 }}
-                />
+                <XAxis dataKey="min_confidence" tick={{ fill: '#94a3b8', fontSize: 12 }} />
                 <YAxis domain={[0, 105]} tick={{ fill: '#94a3b8', fontSize: 11 }} />
                 <Tooltip
                   contentStyle={{
@@ -183,17 +168,16 @@ export default function AnalyticsTab() {
         </div>
       </div>
 
-      {/* Confusion Matrix & Classification Report */}
       <div className="grid-charts">
         <div className="card">
           <div className="card-title">
             <Grid size={18} color="#a855f7" />
-            Ma trận nhầm lẫn (Confusion Matrix — Tập Test)
+            Ma trận nhầm lẫn
           </div>
           <div
             className="cm-grid"
             style={{
-              gridTemplateColumns: `110px repeat(${labels.length}, 1fr)`,
+              gridTemplateColumns: `95px repeat(${labels.length}, 1fr)`,
             }}
           >
             <div />
@@ -202,29 +186,28 @@ export default function AnalyticsTab() {
                 key={`head-${l}`}
                 style={{
                   textAlign: 'center',
-                  fontSize: '0.72rem',
+                  fontSize: '0.73rem',
                   color: 'var(--text-secondary)',
                   fontWeight: 600,
                   paddingBottom: 4,
                 }}
               >
-                {l.replace('single_unit_', '')}
+                {CLASS_LABELS_VI[l] || l}
               </div>
             ))}
 
             {cm.map((row, rIdx) => (
-              <>
+              <Fragment key={`row-${labels[rIdx]}`}>
                 <div
-                  key={`row-${labels[rIdx]}`}
                   style={{
-                    fontSize: '0.75rem',
+                    fontSize: '0.76rem',
                     color: 'var(--text-secondary)',
                     display: 'flex',
                     alignItems: 'center',
                     fontWeight: 600,
                   }}
                 >
-                  {labels[rIdx].replace('single_unit_', '')}
+                  {CLASS_LABELS_VI[labels[rIdx]] || labels[rIdx]}
                 </div>
                 {row.map((val, cIdx) => {
                   const intensity = val / maxCm;
@@ -245,34 +228,29 @@ export default function AnalyticsTab() {
                     </div>
                   );
                 })}
-              </>
+              </Fragment>
             ))}
           </div>
         </div>
 
         <div className="card">
-          <div className="card-title">Báo cáo chi tiết từng lớp (Best Rule - CBA)</div>
+          <div className="card-title">Kết quả chi tiết từng lớp</div>
           <div className="data-table-wrap">
             <table className="data-table">
               <thead>
                 <tr>
-                  <th>Lớp phương tiện</th>
+                  <th>Loại phương tiện</th>
                   <th>Precision</th>
                   <th>Recall</th>
                   <th>F1-Score</th>
-                  <th>Support</th>
+                  <th>Mẫu</th>
                 </tr>
               </thead>
               <tbody>
                 {(data.evaluation?.per_class_report || []).map((row) => (
                   <tr key={row.class_name}>
                     <td>
-                      <strong>
-                        {data.class_labels_vi?.[row.class_name] || row.class_name}
-                      </strong>{' '}
-                      <span style={{ color: 'var(--text-muted)', fontSize: '0.78rem' }}>
-                        ({row.class_name})
-                      </span>
+                      <strong>{CLASS_LABELS_VI[row.class_name] || row.class_name}</strong>
                     </td>
                     <td>{row.precision}%</td>
                     <td>{row.recall}%</td>

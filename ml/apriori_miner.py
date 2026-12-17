@@ -11,7 +11,6 @@ from sklearn.tree import DecisionTreeClassifier
 from ml.clip_extractor import row_to_items
 from ml.config import (
     DEFAULT_MIN_CONFIDENCE,
-    DEFAULT_MIN_LIFT,
     DEFAULT_MIN_SUPPORT,
     FEATURE_COLUMNS,
     GRID_CONFIDENCE_LIST,
@@ -54,15 +53,14 @@ def mine_car_rules(
     df_train_trans: pd.DataFrame,
     min_support: float = DEFAULT_MIN_SUPPORT,
     min_confidence: float = DEFAULT_MIN_CONFIDENCE,
-    min_lift: float = DEFAULT_MIN_LIFT,
 ) -> pd.DataFrame:
-    """Mine Class Association Rules (CARs) sorted by confidence, lift, support descending."""
+    """Mine Class Association Rules (CARs) sorted by confidence and support descending."""
     frequent_itemsets = apriori(
         df_train_trans, min_support=min_support, use_colnames=True
     )
     if len(frequent_itemsets) == 0:
         return pd.DataFrame(
-            columns=["antecedents", "predicted_class", "support", "confidence", "lift"]
+            columns=["antecedents", "predicted_class", "support", "confidence"]
         )
 
     rules = association_rules(
@@ -70,18 +68,17 @@ def mine_car_rules(
     )
     if len(rules) == 0:
         return pd.DataFrame(
-            columns=["antecedents", "predicted_class", "support", "confidence", "lift"]
+            columns=["antecedents", "predicted_class", "support", "confidence"]
         )
 
     car_rules = rules[rules.apply(is_valid_class_rule, axis=1)].copy()
-    car_rules = car_rules[car_rules["lift"] >= min_lift]
     if len(car_rules) == 0:
         return pd.DataFrame(
-            columns=["antecedents", "predicted_class", "support", "confidence", "lift"]
+            columns=["antecedents", "predicted_class", "support", "confidence"]
         )
 
     car_rules = car_rules.sort_values(
-        by=["confidence", "lift", "support"], ascending=False
+        by=["confidence", "support"], ascending=False
     ).reset_index(drop=True)
     car_rules["predicted_class"] = car_rules["consequents"].apply(
         lambda x: list(x)[0].replace("Class_", "")
@@ -100,7 +97,6 @@ def serialize_rules(car_rules: pd.DataFrame) -> List[Dict[str, Any]]:
                 "predicted_class": str(row["predicted_class"]),
                 "support": round(float(row["support"]), 6),
                 "confidence": round(float(row["confidence"]), 6),
-                "lift": round(float(row["lift"]), 4),
             }
         )
     return serialized
@@ -119,7 +115,6 @@ def predict_from_rules(
             r["predicted_class"],
             r["support"],
             r["confidence"],
-            r["lift"],
         )
         for r in rules_list
     ]
@@ -134,8 +129,8 @@ def predict_from_rules(
             covered_count += 1
             if method == "weighted":
                 scores: Dict[str, float] = {}
-                for _, cls, _, conf, lift in matched:
-                    scores[cls] = scores.get(cls, 0.0) + (conf * lift)
+                for _, cls, _, conf in matched:
+                    scores[cls] = scores.get(cls, 0.0) + conf
                 preds.append(max(scores, key=scores.get))
             else:
                 preds.append(matched[0][1])
@@ -149,9 +144,8 @@ def run_grid_search(
     test_itemsets: List[Set[str]],
     y_train: np.ndarray,
     y_test: np.ndarray,
-    lift_threshold: float = DEFAULT_MIN_LIFT,
 ) -> List[Dict[str, Any]]:
-    """Grid search over min_support and min_confidence (matching Cell 8)."""
+    """Grid search over min_support and min_confidence."""
     default_cls = str(pd.Series(y_train).mode()[0])
     records: List[Dict[str, Any]] = []
 
@@ -189,13 +183,12 @@ def run_grid_search(
         )
         if len(base_rules) > 0:
             base_rules = base_rules[base_rules.apply(is_valid_class_rule, axis=1)].copy()
-            base_rules = base_rules[base_rules["lift"] >= lift_threshold]
             if len(base_rules) > 0:
                 base_rules["predicted_class"] = base_rules["consequents"].apply(
                     lambda x: list(x)[0].replace("Class_", "")
                 )
                 base_rules = base_rules.sort_values(
-                    by=["confidence", "lift", "support"], ascending=False
+                    by=["confidence", "support"], ascending=False
                 ).reset_index(drop=True)
 
         for min_conf in GRID_CONFIDENCE_LIST:
@@ -244,7 +237,7 @@ def train_and_compare_baselines(
             "key": "apriori_best",
             "accuracy": round(apriori_best_acc, 2),
             "macro_f1": round(apriori_best_f1, 2),
-            "interpretability": "Rất cao (Luật IF-THEN + Sup/Conf/Lift)",
+            "interpretability": "Rất cao (Luật IF-THEN + Sup/Conf)",
         },
         {
             "model": "CLIP + Apriori (Weighted Voting)",

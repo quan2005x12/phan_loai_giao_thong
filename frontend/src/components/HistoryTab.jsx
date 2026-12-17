@@ -56,7 +56,7 @@ export default function HistoryTab({ refreshSignal, onOpenRecord }) {
       >
         <div className="card-title" style={{ marginBottom: 0 }}>
           <History size={18} color="#38bdf8" />
-          Lịch sử ảnh đã phân loại ({data?.total_records ?? 0})
+          Lịch sử phân loại ({data?.total_records ?? 0})
         </div>
         <button className="btn btn-ghost" onClick={loadHistory}>
           <RefreshCw size={14} /> Làm mới
@@ -83,14 +83,11 @@ export default function HistoryTab({ refreshSignal, onOpenRecord }) {
                   {item.filename}
                 </div>
                 <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>
-                  {new Date(item.created_at).toLocaleString('vi-VN')} • {item.processing_time_ms} ms
+                  {new Date(item.created_at).toLocaleString('vi-VN')}
                 </div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 2 }}>
                   <span className="badge badge-success">
-                    {item.valid_vehicles}/{item.total_vehicles} phương tiện rõ
-                  </span>
-                  <span className="badge">
-                    {item.mode_used === 'street' ? 'Đường phố' : 'Cận cảnh'}
+                    {item.valid_vehicles} phương tiện
                   </span>
                 </div>
                 <div
@@ -111,7 +108,7 @@ export default function HistoryTab({ refreshSignal, onOpenRecord }) {
                   <button
                     className="btn btn-danger"
                     onClick={() => handleDelete(item.id)}
-                    title="Xóa bản ghi"
+                    title="Xóa"
                   >
                     <Trash2 size={14} />
                   </button>
@@ -121,8 +118,8 @@ export default function HistoryTab({ refreshSignal, onOpenRecord }) {
           ))}
         </div>
       ) : (
-        <div style={{ padding: 48, textAlign: 'center', color: 'var(--text-muted)' }}>
-          Chưa có ảnh nào được phân loại. Hãy tải ảnh lên ở mục <strong>Phân loại</strong>.
+        <div style={{ padding: 56, textAlign: 'center', color: 'var(--text-muted)' }}>
+          Chưa có lịch sử phân loại nào.
         </div>
       )}
     </div>

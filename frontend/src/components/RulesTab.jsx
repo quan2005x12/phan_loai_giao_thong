@@ -1,14 +1,15 @@
 import { useEffect, useState } from 'react';
 import { BookOpen, Search, Filter } from 'lucide-react';
 import { fetchRules } from '../api/client';
+import { formatRuleItem } from '../utils/labels';
 
 const CLASS_OPTIONS = [
-  { value: 'all', label: 'Tất cả 5 lớp phương tiện' },
-  { value: 'car', label: 'Ô tô con (car)' },
-  { value: 'motorcycle', label: 'Xe máy (motorcycle)' },
-  { value: 'bicycle', label: 'Xe đạp (bicycle)' },
-  { value: 'bus', label: 'Xe buýt (bus)' },
-  { value: 'single_unit_truck', label: 'Xe tải (single_unit_truck)' },
+  { value: 'all', label: 'Tất cả loại phương tiện' },
+  { value: 'car', label: 'Ô tô con' },
+  { value: 'motorcycle', label: 'Xe máy' },
+  { value: 'bicycle', label: 'Xe đạp' },
+  { value: 'bus', label: 'Xe buýt' },
+  { value: 'single_unit_truck', label: 'Xe tải' },
 ];
 
 export default function RulesTab() {
@@ -54,28 +55,21 @@ export default function RulesTab() {
       >
         <div className="card-title" style={{ marginBottom: 0 }}>
           <BookOpen size={18} color="#38bdf8" />
-          Kho Luật Kết Hợp Phân Lớp (Class Association Rules — Apriori)
+          Tập luật phân loại
         </div>
         {data && (
-          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-            <span className="badge">Tổng: {data.total_rules} luật</span>
+          <div style={{ display: 'flex', gap: 8 }}>
             <span className="badge badge-success">
-              Đang hiển thị: {data.filtered_count}
+              {data.filtered_count} / {data.total_rules} luật
             </span>
-            {data.params?.min_support && (
-              <span className="badge badge-warn">
-                MinSup={data.params.min_support} • MinConf={data.params.min_confidence} • MinLift={data.params.min_lift}
-              </span>
-            )}
           </div>
         )}
       </div>
 
-      {/* Filter bar */}
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: '1.3fr 1fr 0.8fr',
+          gridTemplateColumns: '1.3fr 1fr 0.9fr',
           gap: 12,
           marginBottom: 16,
         }}
@@ -90,7 +84,7 @@ export default function RulesTab() {
             type="text"
             className="text-input"
             style={{ paddingLeft: 34 }}
-            placeholder="Tìm đặc trưng vế trái (vd: XeDap_Cao, CauTruc_XeLon)..."
+            placeholder="Tìm theo đặc trưng..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
@@ -113,17 +107,16 @@ export default function RulesTab() {
           value={sortBy}
           onChange={(e) => setSortBy(e.target.value)}
         >
-          <option value="confidence">Sắp xếp: Confidence giảm dần</option>
-          <option value="lift">Sắp xếp: Lift giảm dần</option>
-          <option value="support">Sắp xếp: Support giảm dần</option>
+          <option value="confidence">Confidence giảm dần</option>
+          <option value="support">Support giảm dần</option>
         </select>
       </div>
 
       {error && <div className="alert-error">{error}</div>}
 
       {loading ? (
-        <div style={{ padding: 32, textAlign: 'center', color: 'var(--text-muted)' }}>
-          Đang tải tập luật Apriori...
+        <div style={{ padding: 36, textAlign: 'center', color: 'var(--text-muted)' }}>
+          Đang tải tập luật...
         </div>
       ) : data && data.rules.length > 0 ? (
         <div className="data-table-wrap">
@@ -131,11 +124,10 @@ export default function RulesTab() {
             <thead>
               <tr>
                 <th style={{ width: 52 }}>#</th>
-                <th>Điều kiện vế trái (IF Antecedents)</th>
-                <th>Kết luận (THEN Class)</th>
+                <th>Điều kiện (IF)</th>
+                <th>Kết luận (THEN)</th>
                 <th>Support</th>
                 <th>Confidence</th>
-                <th>Lift</th>
               </tr>
             </thead>
             <tbody>
@@ -146,21 +138,18 @@ export default function RulesTab() {
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
                       {r.antecedents.map((a) => (
                         <span className="badge" key={a}>
-                          {a}
+                          {formatRuleItem(a)}
                         </span>
                       ))}
                     </div>
                   </td>
                   <td>
-                    <strong>{r.predicted_label_vi}</strong>{' '}
-                    <span style={{ color: 'var(--text-muted)', fontSize: '0.78rem' }}>
-                      ({r.predicted_class})
-                    </span>
+                    <strong>{r.predicted_label_vi}</strong>
                   </td>
                   <td>{(r.support * 100).toFixed(2)}%</td>
                   <td>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                      <div className="prob-track" style={{ width: 72 }}>
+                      <div className="prob-track" style={{ width: 76 }}>
                         <div
                           className="prob-fill"
                           style={{
@@ -172,18 +161,15 @@ export default function RulesTab() {
                       <strong>{(r.confidence * 100).toFixed(1)}%</strong>
                     </div>
                   </td>
-                  <td>
-                    <span className="badge badge-warn">{r.lift.toFixed(2)}×</span>
-                  </td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
       ) : (
-        <div style={{ padding: 32, textAlign: 'center', color: 'var(--text-muted)' }}>
-          <Filter size={24} style={{ marginBottom: 8 }} />
-          <div>Không có luật nào phù hợp với bộ lọc hiện tại.</div>
+        <div style={{ padding: 36, textAlign: 'center', color: 'var(--text-muted)' }}>
+          <Filter size={22} style={{ marginBottom: 8 }} />
+          <div>Không có luật phù hợp.</div>
         </div>
       )}
     </div>

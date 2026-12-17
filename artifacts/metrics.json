@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-17T11:36:03.339659+00:00",
-  "training_duration_sec": 334.64,
+  "generated_at": "2026-12-17T15:08:15.990891+00:00",
+  "training_duration_sec": 0.54,
   "clip_model_id": "openai/clip-vit-base-patch32",
   "dataset_summary": {
     "n_per_class": 200,
@@ -32,8 +32,7 @@
   },
   "apriori_params": {
     "min_support": 0.02,
-    "min_confidence": 0.5,
-    "min_lift": 1.5
+    "min_confidence": 0.5
   },
   "apriori_summary": {
     "total_rules": 51,
@@ -285,7 +284,7 @@
       "key": "apriori_best",
       "accuracy": 73.0,
       "macro_f1": 73.11,
-      "interpretability": "Rất cao (Luật IF-THEN + Sup/Conf/Lift)"
+      "interpretability": "Rất cao (Luật IF-THEN + Sup/Conf)"
     },
     {
       "model": "CLIP + Apriori (Weighted Voting)",

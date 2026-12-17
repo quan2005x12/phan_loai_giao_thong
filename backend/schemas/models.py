@@ -9,7 +9,6 @@ class RuleItem(BaseModel):
     predicted_label_vi: str
     support: float
     confidence: float
-    lift: float
 
 
 class DetectedVehicle(BaseModel):

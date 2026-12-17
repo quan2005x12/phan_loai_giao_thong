@@ -22,7 +22,6 @@ from ml.config import (
     ARTIFACTS_DIR,
     CLIP_MODEL_ID,
     DEFAULT_MIN_CONFIDENCE,
-    DEFAULT_MIN_LIFT,
     DEFAULT_MIN_SUPPORT,
     SEED,
 )
@@ -56,12 +55,6 @@ def parse_args() -> argparse.Namespace:
         type=float,
         default=DEFAULT_MIN_CONFIDENCE,
         help="Ngưỡng Min Confidence cho Apriori.",
-    )
-    parser.add_argument(
-        "--min-lift",
-        type=float,
-        default=DEFAULT_MIN_LIFT,
-        help="Ngưỡng Min Lift cho Apriori.",
     )
     parser.add_argument(
         "--force-extract",
@@ -132,7 +125,6 @@ def main() -> None:
         df_train_trans,
         min_support=args.min_support,
         min_confidence=args.min_confidence,
-        min_lift=args.min_lift,
     )
     serialized_rules = serialize_rules(car_rules_df)
     print(f"Tổng số luật CARs khai phá được: {len(serialized_rules)}")
@@ -161,7 +153,7 @@ def main() -> None:
     # Step 4: Grid Search & Baseline Comparison
     print("\nĐang chạy Grid Search (min_support x min_confidence)...")
     grid_search_results = run_grid_search(
-        df_train_trans, test_itemsets, y_train, y_test, lift_threshold=args.min_lift
+        df_train_trans, test_itemsets, y_train, y_test
     )
 
     print("Đang huấn luyện các mô hình đối chứng (Decision Tree, Random Forest, Logistic Regression)...")
@@ -183,7 +175,6 @@ def main() -> None:
         "params": {
             "min_support": args.min_support,
             "min_confidence": args.min_confidence,
-            "min_lift": args.min_lift,
             "max_per_class": args.max_per_class,
         },
         "total_rules": len(serialized_rules),
@@ -205,7 +196,6 @@ def main() -> None:
         "apriori_params": {
             "min_support": args.min_support,
             "min_confidence": args.min_confidence,
-            "min_lift": args.min_lift,
         },
         "apriori_summary": {
             "total_rules": len(serialized_rules),

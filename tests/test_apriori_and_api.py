@@ -74,7 +74,7 @@ def test_mine_and_predict_car_rules():
     df_clip = pd.DataFrame(rows)
     df_trans = build_transaction_df(df_clip, labels)
     car_rules = mine_car_rules(
-        df_trans, min_support=0.1, min_confidence=0.6, min_lift=1.2
+        df_trans, min_support=0.1, min_confidence=0.6
     )
     assert len(car_rules) > 0
 
@@ -102,7 +102,7 @@ def test_api_endpoints_with_mocked_inference(tmp_path: Path):
         app.state.rule_service.rules_data = {
             "generated_at": "2026-01-01T00:00:00Z",
             "default_class": "car",
-            "params": {"min_support": 0.02, "min_confidence": 0.5, "min_lift": 1.5},
+            "params": {"min_support": 0.02, "min_confidence": 0.5},
             "total_rules": 1,
             "rules": [
                 {
@@ -111,7 +111,6 @@ def test_api_endpoints_with_mocked_inference(tmp_path: Path):
                     "predicted_class": "car",
                     "support": 0.15,
                     "confidence": 0.92,
-                    "lift": 4.6,
                 }
             ],
         }
@@ -172,7 +171,6 @@ def test_api_endpoints_with_mocked_inference(tmp_path: Path):
                             "predicted_label_vi": "Ô tô con",
                             "support": 0.15,
                             "confidence": 0.92,
-                            "lift": 4.6,
                         }
                     ],
                     "total_matched_rules": 1,
